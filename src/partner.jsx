@@ -1,3 +1,4 @@
+import { reportLoginGoal } from './analytics.js';
 import { requireRole, signOut } from './auth.js';
 import { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -59,4 +60,7 @@ function Partner() {
   {page==='settings'&&<div className="account-panel"><h2>Настройки кабинета</h2><Editor group="settings" value={partner.settings} submit={values=>save({...partner,settings:values})}/></div>}
   <p role="status" className="muted">{notice}</p><p className="muted">Демонстрационный кабинет · изменения сохраняются в браузере.</p></section></main></>;
 }
-if (requireRole('partner')) createRoot(document.getElementById('root')).render(<Partner/>);
+if (requireRole('partner')) {
+  createRoot(document.getElementById('root')).render(<Partner/>);
+  reportLoginGoal('partner');
+};

@@ -1,4 +1,4 @@
-import { reachGoal } from './analytics.js';
+import { queueLoginGoal } from './analytics.js';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import logo from './assets/logo.png';
@@ -20,8 +20,7 @@ function Login() {
     event.preventDefault();
     try {
       if (!signIn(role,email,password)) { setError('Проверьте роль, электронную почту и пароль.'); return; }
-      reachGoal('account_login', { role });
-      reachGoal(role === 'owner' ? 'owner_login' : 'partner_login');
+      queueLoginGoal(role);
       const section = params.get('role') === role ? params.get('section') : '';
       location.assign(demoAccounts[role].page + (section && /^[a-z]+$/.test(section) ? '#' + section : ''));
     } catch { setError('Не удалось начать сеанс в этом браузере.'); }

@@ -1,3 +1,4 @@
+import { reportLoginGoal } from './analytics.js';
 import { requireRole, signOut } from './auth.js';
 import { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -45,4 +46,7 @@ function Account() {
   {page==='settings'&&<div className="account-panel"><h2>Мои данные</h2><form className="account-form" onSubmit={event=>{event.preventDefault();save({...data,...Object.fromEntries(new FormData(event.currentTarget))});}}>{[['name','Имя'],['email','Электронная почта'],['address','Адрес']].map(([name,label])=><label key={name}>{label}<input name={name} type={name==='email'?'email':'text'} defaultValue={data[name]} required={name==='name'}/></label>)}<button className="primary">Сохранить настройки</button></form></div>}
   <p role="status" className="muted">{notice}</p></section></main></>;
 }
-if (requireRole('owner')) createRoot(document.getElementById('root')).render(<Account/>);
+if (requireRole('owner')) {
+  createRoot(document.getElementById('root')).render(<Account/>);
+  reportLoginGoal('owner');
+};
