@@ -1,3 +1,4 @@
+import { reachGoal } from './analytics.js';
 import { accountHref, currentRole } from './auth.js';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -108,8 +109,8 @@ function App() {
     <div className="wrap footer-project">
       <div><strong>Хвост рядом — учебный проект</strong><p>Демонстрационная версия цифровой платформы товаров и услуг для домашних питомцев. Автор проекта — Привезенцева Виолетта.</p></div>
       <div className="footer-social" aria-label="Наши каналы">
-        <a href="https://t.me/+OlJkbEEUQBQ2MTky" target="_blank" rel="noopener noreferrer" aria-label="Канал Хвост рядом в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.4 2.9 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.3l-9 8.2-.3 4.7c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.9c.3-1.2-.4-1.8-1-1.7Z"/></svg></a>
-        <a href="https://max.ru/join/ucBYukCoxfoU6zfM4wKNc_o3xiwhgyxRm0NUaQIXQH8" target="_blank" rel="noopener noreferrer" aria-label="Канал Хвост рядом в MAX" title="MAX"><span className="max-icon" aria-hidden="true">MAX</span></a>
+        <a href="https://t.me/+OlJkbEEUQBQ2MTky" onClick={() => reachGoal('telegram_click')} target="_blank" rel="noopener noreferrer" aria-label="Канал Хвост рядом в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.4 2.9 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.3l-9 8.2-.3 4.7c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.9c.3-1.2-.4-1.8-1-1.7Z"/></svg></a>
+        <a href="https://max.ru/join/ucBYukCoxfoU6zfM4wKNc_o3xiwhgyxRm0NUaQIXQH8" onClick={() => reachGoal('max_click')} target="_blank" rel="noopener noreferrer" aria-label="Канал Хвост рядом в MAX" title="MAX"><span className="max-icon" aria-hidden="true">MAX</span></a>
       </div>
     </div>
   </footer>

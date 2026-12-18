@@ -1,3 +1,4 @@
+import { reachGoal } from './analytics.js';
 import { accountHref, currentRole } from './auth.js';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -41,6 +42,7 @@ function Catalog() {
       if (group === 'orders' && item.unit && records.some(order => order.type === 'Услуга' && order.date === date && order.time === time && order.status !== 'Отменён')) { setStatus('Это время уже занято. Выберите другое.'); return; }
       const entry = { id: crypto.randomUUID(), title: item.title, notes: prices.format(item.price), price: Number(item.price), petId, status: 'Новый', type: item.unit ? 'Услуга' : 'Товар', date: item.unit ? date : '', time: item.unit ? time : '', customer: data.name || 'Марина', petName: pets.find(pet => pet.id === petId)?.name || 'Луна' };
       localStorage.setItem('hvost-owner-demo-v1', JSON.stringify({ ...data, [group]: [...records, entry] }));
+      if (group === 'orders') reachGoal('order_created', { type: item.unit ? 'service' : 'product' });
       setStatus(group === 'orders' ? 'Добавлено в мои заказы (демо).' : 'Добавлено в избранное.');
     } catch { setStatus('Не удалось сохранить предложение.'); }
   }
