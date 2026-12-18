@@ -1,3 +1,16 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 
-export default defineConfig({ base: './', esbuild: { jsx: 'automatic' } });
+export default defineConfig({
+  base: './',
+  esbuild: { jsx: 'automatic' },
+  build: {
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        catalog: fileURLToPath(new URL('./catalog.html', import.meta.url)),
+        account: fileURLToPath(new URL('./account.html', import.meta.url)),
+      },
+    },
+  },
+});
