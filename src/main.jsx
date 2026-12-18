@@ -52,7 +52,7 @@ function App() {
   return (<>
   <header className="top wrap">
     <a className="brand" href="#" aria-label="Хвост рядом, главная"><img src={images["logo.png"]} alt="Хвост рядом" /></a>
-    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="#services">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="#feedback" onClick={() => updateDraft("topic", "Партнёрство")}>Партнёрам</a></nav>
+    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="#services">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
     <a className="city" href="./account.html">Личный кабинет</a>
   </header>
   <main>
@@ -103,7 +103,7 @@ function App() {
       </form>
     </section>
   </main>
-  <footer><nav className="wrap" aria-label="Ссылки в подвале"><a href="./catalog.html">Каталог</a><a href={import.meta.env.BASE_URL + "presentation.pdf"}>Презентация проекта</a><a href="#feedback" onClick={() => updateDraft("topic", "Партнёрство")}>Партнёрам</a><a href="#feedback">Обратная связь</a><button type="button" id="privacy" onClick={() => setDialogTitle("Данные и конфиденциальность")}>Данные и конфиденциальность</button></nav></footer>
+  <footer><nav className="wrap" aria-label="Ссылки в подвале"><a href="./catalog.html">Каталог</a><a href={import.meta.env.BASE_URL + "presentation.pdf"}>Презентация проекта</a><a href="./partner.html">Партнёрам</a><a href="#feedback">Обратная связь</a><button type="button" id="privacy" onClick={() => setDialogTitle("Данные и конфиденциальность")}>Данные и конфиденциальность</button></nav></footer>
   <dialog id="details" aria-labelledby="details-title" ref={dialogRef} onClose={() => setDialogTitle("")}><div className="dialog-body"><form method="dialog"><button className="close" aria-label="Закрыть">×</button></form><h2 id="details-title">{dialogTitle}</h2><div id="details-content">{details[dialogTitle]?.map(line => <p key={line}>{line}</p>)}</div></div></dialog>
   </>);
 }

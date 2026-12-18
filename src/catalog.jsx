@@ -5,6 +5,7 @@ import dog from './assets/dog.webp';
 import cat from './assets/cat.webp';
 import { services } from './model.js';
 import './style.css';
+import { readStore, partnerKey, partnerDefaults } from './market.js';
 import './catalog.css';
 
 const photos = import.meta.glob('./assets/*.webp', { eager: true, query: '?url', import: 'default' });
@@ -25,11 +26,19 @@ const prices = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RU
 
 function Catalog() {
   const [status, setStatus] = useState('');
+  const partner = readStore(partnerKey, partnerDefaults);
+  const owner = readStore('hvost-owner-demo-v1');
+  const pets = owner.pets || [{id:'luna',name:'Луна'}];
+  const [petId,setPetId] = useState(pets[0]?.id || 'luna');
+  const [date,setDate] = useState('');
+  const [time,setTime] = useState('10:00');
   function record(item, group) {
     try {
       const data = JSON.parse(localStorage.getItem('hvost-owner-demo-v1') || '{}');
       const records = data[group] || [];
-      const entry = { id: crypto.randomUUID(), title: item.title, notes: prices.format(item.price), petId: data.pets?.[0]?.id || 'luna' };
+      if (group === 'orders' && item.unit && !date) { setStatus('Выберите дату записи.'); return; }
+      if (group === 'orders' && item.unit && records.some(order => order.type === 'Услуга' && order.date === date && order.time === time && order.status !== 'Отменён')) { setStatus('Это время уже занято. Выберите другое.'); return; }
+      const entry = { id: crypto.randomUUID(), title: item.title, notes: prices.format(item.price), price: Number(item.price), petId, status: 'Новый', type: item.unit ? 'Услуга' : 'Товар', date: item.unit ? date : '', time: item.unit ? time : '', customer: data.name || 'Марина', petName: pets.find(pet => pet.id === petId)?.name || 'Луна' };
       localStorage.setItem('hvost-owner-demo-v1', JSON.stringify({ ...data, [group]: [...records, entry] }));
       setStatus(group === 'orders' ? 'Добавлено в мои заказы (демо).' : 'Добавлено в избранное.');
     } catch { setStatus('Не удалось сохранить предложение.'); }
@@ -38,7 +47,8 @@ function Catalog() {
     const requested = new URLSearchParams(location.search).get('type');
     return filters.includes(requested) ? requested : 'Всё';
   });
-  const items = [...products, ...offers].filter(item => filter === 'Всё' || filter === item.group);
+  const customOffers = partner.offers.filter(item => item.active !== false).map(item => ({...item, price:Number(item.price), group:item.kind==='Услуга'?'Услуги':item.group, unit:item.kind==='Услуга'?'сеанс':undefined, photo:item.group==='Для кошек'?cat:dog}));
+  const items = [...products, ...offers, ...customOffers].filter(item => filter === 'Всё' || filter === item.group);
 
   return <>
     <header className="top wrap">
@@ -53,9 +63,9 @@ function Catalog() {
         {filters.map(label => <button key={label} type="button" aria-pressed={filter === label}
           onClick={() => setFilter(label)}>{label}</button>)}
       </div>
-      <p role="status">{status}</p>
+      <div className="catalog-booking"><label>Питомец<select value={petId} onChange={event=>setPetId(event.target.value)}>{pets.map(pet=><option key={pet.id} value={pet.id}>{pet.name}</option>)}</select></label><label>Дата услуги<input type="date" min={new Date().toLocaleDateString('en-CA')} value={date} onChange={event=>setDate(event.target.value)}/></label><label>Время<input type="time" value={time} onChange={event=>setTime(event.target.value)}/></label></div><p role="status">{status}</p>
       <ul className="catalog-grid" aria-label="Предложения" aria-live="polite">
-        {items.map(item => <li key={item.title}>
+        {items.map(item => <li key={item.id || item.title}>
           <article className="catalog-card">
             <img src={item.photo} alt="" loading="lazy" />
             <div className="catalog-card-content">
