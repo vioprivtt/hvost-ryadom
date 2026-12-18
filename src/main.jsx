@@ -1,3 +1,4 @@
+import { accountHref, currentRole } from './auth.js';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { details, draftKey, readDraft, services } from './model.js';
@@ -53,7 +54,7 @@ function App() {
   <header className="top wrap">
     <a className="brand" href="#" aria-label="Хвост рядом, главная"><img src={images["logo.png"]} alt="Хвост рядом" /></a>
     <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="#services">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
-    <a className="city" href="./account.html">Личный кабинет</a>
+    <a className="city" href={accountHref()}>{currentRole() ? 'Личный кабинет' : 'Войти'}</a>
   </header>
   <main>
     <section className="hero" aria-labelledby="headline">

@@ -1,3 +1,4 @@
+import { accountHref, currentRole } from './auth.js';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import logo from './assets/logo.png';
@@ -54,7 +55,7 @@ function Catalog() {
     <header className="top wrap">
       <a className="brand" href="./" aria-label="Хвост рядом, главная"><img src={logo} alt="Хвост рядом" /></a>
       <nav aria-label="Навигация"><a href="./">Главная</a><a href="./#feedback">Обратная связь</a></nav>
-      <a className="city" href="./account.html">Личный кабинет</a>
+      <a className="city" href={accountHref()}>{currentRole() ? 'Личный кабинет' : 'Войти'}</a>
     </header>
     <main className="wrap catalog-page">
       <h1>Товары и услуги для питомцев</h1>
