@@ -54,7 +54,7 @@ function App() {
   return (<>
   <header className="top wrap">
     <a className="brand" href="#" aria-label="Хвост рядом, главная"><img src={images["logo.png"]} alt="Хвост рядом" /></a>
-    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="#services">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
+    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="./catalog.html?type=Услуги">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
     <a className="city" href={accountHref()}>{currentRole() ? 'Личный кабинет' : 'Войти'}</a>
   </header>
   <main>
@@ -73,10 +73,10 @@ function App() {
     </section>
     <section id="services" className="wrap section" aria-label="Услуги для питомцев">
       <div className="tiles">
-        <button className="tile" onClick={() => findService("Груминг")}><span>Груминг</span><img src={images["groom.webp"]} alt="" /></button>
-        <button className="tile" onClick={() => findService("Зооняни")}><span>Зооняни</span><img src={images["sitter.webp"]} alt="" /></button>
-        <button className="tile" onClick={() => findService("Выгул")}><span>Выгул</span><img src={images["walk.webp"]} alt="" /></button>
-        <button className="tile" onClick={() => findService("Ветклиники")}><span>Ветклиники</span><img src={images["vet.webp"]} alt="" /></button>
+        <button className="tile" onClick={() => location.assign("./catalog.html?type=Услуги&category=" + encodeURIComponent("Груминг"))}><span>Груминг</span><img src={images["groom.webp"]} alt="" /></button>
+        <button className="tile" onClick={() => location.assign("./catalog.html?type=Услуги&category=" + encodeURIComponent("Зооняни"))}><span>Зооняни</span><img src={images["sitter.webp"]} alt="" /></button>
+        <button className="tile" onClick={() => location.assign("./catalog.html?type=Услуги&category=" + encodeURIComponent("Выгул"))}><span>Выгул</span><img src={images["walk.webp"]} alt="" /></button>
+        <button className="tile" onClick={() => location.assign("./catalog.html?type=Услуги&category=" + encodeURIComponent("Ветклиники"))}><span>Ветклиники</span><img src={images["vet.webp"]} alt="" /></button>
       </div>
       <div id="results" className="results" ref={resultsRef} hidden={!results} aria-live="polite">
         {results && <>
