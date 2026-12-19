@@ -25,7 +25,7 @@ const offers = services.flatMap(([title, description, photo], index) => speciali
   title, description, photo: photos['./assets/' + photo] ?? dog,
   price: servicePrices[index] + variant * 250, unit: serviceUnits[index], group: 'Услуги',
 })));
-const filters = ['Всё', 'Для собак', 'Для кошек', 'Услуги'];
+const filters = ['Всё', 'Товары', 'Для собак', 'Для кошек', 'Услуги'];
 const prices = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
 
 function Catalog() {
@@ -55,12 +55,12 @@ function Catalog() {
     return filters.includes(requested) ? requested : 'Всё';
   });
   const customOffers = partner.offers.filter(item => item.active !== false).map(item => ({...item, price:Number(item.price), specialist:partner.profile.name, category:item.category || item.title, group:item.kind==='Услуга'?'Услуги':item.group, unit:item.kind==='Услуга'?'сеанс':undefined, photo:item.group==='Для кошек'?cat:dog}));
-  const items = [...products, ...offers, ...customOffers].filter(item => (filter === 'Всё' || filter === item.group) && (filter !== 'Услуги' || category === 'Все услуги' || category === item.category));
+  const items = [...products, ...offers, ...customOffers].filter(item => (filter === 'Всё' || filter === item.group || (filter === 'Товары' && !item.unit)) && (filter !== 'Услуги' || category === 'Все услуги' || category === item.category));
 
   return <>
     <header className="top wrap">
       <a className="brand" href="./" aria-label="Хвост рядом, главная"><img src={logo} alt="Хвост рядом" /></a>
-      <nav aria-label="Навигация"><a href="./">Главная</a><a href="./#feedback">Обратная связь</a></nav>
+      <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="./catalog.html?type=Услуги">Услуги</a><a href="./catalog.html?type=Товары">Товары</a><a href="./account.html#pets">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
       <a className="city" href={accountHref()}>{currentRole() ? 'Личный кабинет' : 'Войти'}</a>
     </header>
     <main className="wrap catalog-page">

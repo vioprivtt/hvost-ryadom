@@ -54,7 +54,7 @@ function App() {
   return (<>
   <header className="top wrap">
     <a className="brand" href="#" aria-label="Хвост рядом, главная"><img src={images["logo.png"]} alt="Хвост рядом" /></a>
-    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="./catalog.html?type=Услуги">Услуги</a><a href="#goods">Товары</a><a href="#profile">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
+    <nav aria-label="Разделы сайта"><a href="./catalog.html">Каталог</a><a href="./catalog.html?type=Услуги">Услуги</a><a href="./catalog.html?type=Товары">Товары</a><a href="./account.html#pets">Карточка питомца</a><a href="./partner.html">Партнёрам</a></nav>
     <a className="city" href={accountHref()}>{currentRole() ? 'Личный кабинет' : 'Войти'}</a>
   </header>
   <main>
@@ -92,7 +92,7 @@ function App() {
       <button className="goods-card cat" onClick={() => setDialogTitle("Для кошек")}>Для кошек</button>
     </section>
     <section id="profile" className="wrap section">
-      <button className="profile" id="open-profile" onClick={() => { location.href = "./account.html#pets"; }}><strong>Карточка питомца</strong><span>Рацион · Визиты · Напоминания</span><span className="outline">ИИ-подбор</span></button>
+      <div className="profile" id="open-profile"><a href="./account.html#pets"><strong>Карточка питомца</strong></a><span>Рацион · Визиты · Напоминания</span><a className="outline" href="./account.html#ai">ИИ-подбор</a></div>
     </section>
     <section id="feedback" className="wrap feedback">
       <div className="feedback-intro"><h2>Обратная связь</h2><p>Задайте вопрос или предложите улучшение.</p><img src={images["feedback.webp"]} alt="" /></div>
